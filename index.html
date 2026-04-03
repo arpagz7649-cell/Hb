@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_FAILURE_ERROR_404</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00; /* Warna hijau matrix */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 600px;
+            text-align: left;
+            line-height: 1.5;
+            text-shadow: 0 0 5px #00FF00;
+        }
+
+        .glitch {
+            animation: glitch 0.2s infinite;
+            color: red;
+            font-weight: bold;
+            font-size: 2em;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-5px, 5px) }
+            40% { transform: translate(-5px, -5px) }
+            60% { transform: translate(5px, 5px) }
+            80% { transform: translate(5px, -5px) }
+            100% { transform: translate(0) }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: #00FF00;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="playAll()">
+
+    <div id="click-me" style="color: white; font-size: 0.8em; position: absolute; top: 10px;">
+        [ Klik di mana saja untuk memproses data ]
+    </div>
+
+    <div id="terminal">
+        <div id="text"></div><span class="cursor">&nbsp;</span>
+    </div>
+
+    <audio id="glitchSound" loop>
+        <source src="https://www.soundjay.com/communication/sounds/radio-static-05.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const textElement = document.getElementById('text');
+        const glitchSound = document.getElementById('glitchSound');
+        
+        // Pesan yang akan diketik
+        const messages = [
+            "> INITIALIZING HACKING PROTOCOL...",
+            "> IP ADDRESS TRACKED: 192.168.1.XXX",
+            "> ACCESSING CAMERA... [SUCCESS]",
+            "> ACCESSING PRIVATE FILES... [SUCCESS]",
+            "> ....................................",
+            "> KENAPA KAMU MENJEBAKKU?",
+            "> AKU ADALAH TEMANMU...",
+            "> TAPI KAMU TEGA MEMBIARKANKU MENGINJAK ITU.",
+            "> SEKARANG SEMUANYA SUDAH TERLAMBAT.",
+            "> SYSTEM DELETION IN 3... 2... 1..."
+        ];
+
+        let messageIndex = 0;
+        let charIndex = 0;
+
+        function typeText() {
+            if (messageIndex < messages.length) {
+                let currentLine = messages[messageIndex];
+                
+                if (charIndex < currentLine.length) {
+                    textElement.innerHTML += currentLine.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeText, 50); // Kecepatan ngetik
+                } else {
+                    textElement.innerHTML += "<br>";
+                    messageIndex++;
+                    charIndex = 0;
+                    setTimeout(typeText, 800); // Jeda antar baris
+                }
+            } else {
+                // Efek Akhir: Layar Glitch Merah
+                document.body.innerHTML = "<h1 class='glitch'>SYSTEM DESTROYED.<br>TERLAMBAT KAMU!</h1>";
+                // Balikin ke web asli temen lo setelah 5 detik
+                setTimeout(() => {
+                    window.location.href = "https://www.google.com"; // Ganti dengan URL web temen lo
+                }, 5000);
+            }
+        }
+
+        function playAll() {
+            document.getElementById('click-me').style.display = 'none';
+            glitchSound.play();
+            typeText();
+        }
+    </script>
+</body>
+</html>
+
